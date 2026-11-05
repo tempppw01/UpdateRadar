@@ -535,6 +535,361 @@ html[data-theme="dark"] .recommendation-card:hover {
   padding-bottom: 14px;
 }
 
+/* ---------- secondary surfaces: dialogs, lists, feedback, compact views ---------- */
+.settings-dialog,
+.event-dialog,
+.welcome-dialog {
+  border-color: color-mix(in srgb, var(--ink) 72%, var(--line));
+}
+
+.settings-dialog::backdrop,
+.event-dialog::backdrop,
+.welcome-dialog::backdrop {
+  backdrop-filter: blur(5px) saturate(.92);
+}
+
+dialog[open] > .settings-shell,
+dialog[open] > .event-dialog-shell,
+dialog[open] > .welcome-shell {
+  animation: polish-dialog-in .28s var(--ease-editorial) both;
+}
+
+dialog[open]::backdrop {
+  animation: polish-backdrop-in .24s ease-out both;
+}
+
+.settings-header,
+.event-dialog-header,
+.welcome-header {
+  border-bottom-color: var(--line);
+}
+
+.settings-header h2,
+.editor-heading h3,
+.welcome-header h2,
+.event-dialog-header h2 {
+  text-wrap: balance;
+}
+
+.settings-grid {
+  gap: 30px;
+}
+
+.saved-sources {
+  border-right-color: var(--line);
+}
+
+.saved-source {
+  position: relative;
+  padding: 12px 10px;
+  transition: transform .2s var(--ease-control),
+    background-color .2s var(--ease-control),
+    box-shadow .2s var(--ease-control);
+}
+
+.saved-source:hover,
+.saved-source.selected {
+  background: linear-gradient(90deg, rgba(198, 241, 53, .2), rgba(255, 255, 255, .16));
+  box-shadow: inset 3px 0 0 var(--lime);
+  transform: translateX(2px);
+}
+
+html[data-theme="dark"] .saved-source:hover,
+html[data-theme="dark"] .saved-source.selected {
+  background: linear-gradient(90deg, rgba(198, 241, 53, .13), rgba(255, 255, 255, .04));
+}
+
+.saved-source strong,
+.saved-source span,
+.editor-pane label,
+.check-field,
+.source-save-status {
+  letter-spacing: 0;
+}
+
+.saved-source i {
+  margin-top: 3px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.editor-pane input,
+.editor-pane select {
+  transition: border-color .2s var(--ease-control),
+    box-shadow .2s var(--ease-control),
+    background-color .2s var(--ease-control);
+}
+
+.editor-pane input:hover:not(:focus),
+.editor-pane select:hover:not(:focus) {
+  border-color: color-mix(in srgb, var(--ink) 34%, var(--line));
+}
+
+.editor-pane input:focus,
+.editor-pane select:focus {
+  box-shadow: 3px 3px 0 var(--lime),
+    0 0 0 4px rgba(198, 241, 53, .13);
+}
+
+.check-field input {
+  width: 16px !important;
+  height: 16px;
+}
+
+.form-actions {
+  border-top: 1px solid var(--line);
+}
+
+.icon-button,
+.save-button,
+.new-source-button,
+.bulk-delete-button,
+.delete-button,
+.event-pagination button,
+.source-pagination button {
+  transition: transform .18s var(--ease-control),
+    background-color .18s var(--ease-control),
+    border-color .18s var(--ease-control),
+    color .18s var(--ease-control),
+    box-shadow .18s var(--ease-control);
+}
+
+.icon-button:hover,
+.save-button:hover,
+.new-source-button:hover {
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+  transform: translateY(-1px);
+}
+
+.bulk-delete-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 11%, transparent);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--danger) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+.icon-button:active,
+.save-button:active,
+.new-source-button:active,
+.bulk-delete-button:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(1px) scale(.985);
+}
+
+.event-pagination,
+.source-pagination {
+  gap: 7px 10px;
+}
+
+.event-pagination button:hover:not(:disabled),
+.source-pagination button:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--lime);
+  color: var(--on-lime);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 13%, transparent);
+  transform: translateY(-1px);
+}
+
+.event-pagination button:active:not(:disabled),
+.source-pagination button:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+.event-pagination button:disabled,
+.source-pagination button:disabled {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.event-dialog-shell,
+.welcome-shell {
+  min-width: 0;
+}
+
+.event-dialog-details span {
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 6px;
+}
+
+.event-dialog-content,
+.event-translation,
+.event-bilingual-content section {
+  line-height: 1.68;
+}
+
+.event-highlights {
+  border-color: color-mix(in srgb, var(--coral) 76%, var(--line));
+  border-left-color: var(--coral);
+  background: linear-gradient(135deg, rgba(255, 118, 93, .14), rgba(255, 255, 255, .16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34);
+}
+
+html[data-theme="dark"] .event-highlights {
+  background: linear-gradient(135deg, rgba(255, 139, 118, .14), rgba(255, 255, 255, .025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.event-bilingual-content section {
+  border-color: var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .12);
+  transition: transform .2s var(--ease-control),
+    border-color .2s var(--ease-control),
+    background-color .2s var(--ease-control);
+}
+
+.event-bilingual-content section:hover {
+  border-color: color-mix(in srgb, var(--coral) 56%, var(--line));
+  background: rgba(255, 255, 255, .2);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .event-bilingual-content section {
+  background: rgba(255, 255, 255, .025);
+}
+
+html[data-theme="dark"] .event-bilingual-content section:hover {
+  background: rgba(255, 255, 255, .055);
+}
+
+.event-history-toggle {
+  border-radius: 7px;
+  transition: color .18s var(--ease-control),
+    background-color .18s var(--ease-control);
+}
+
+.event-history-toggle:hover {
+  background: rgba(198, 241, 53, .1);
+  color: var(--coral);
+}
+
+.event-history-item {
+  padding-right: 8px;
+  padding-left: 8px;
+  border-radius: 7px;
+  transition: transform .18s var(--ease-control),
+    background-color .18s var(--ease-control);
+}
+
+.event-history-item:hover {
+  background: rgba(191, 208, 205, .13);
+  transform: translateX(3px);
+}
+
+.event-screenshot-card {
+  border-color: var(--line);
+  box-shadow: 0 8px 22px rgba(16, 35, 46, .06);
+  transition: transform .24s var(--ease-editorial),
+    border-color .2s var(--ease-control),
+    box-shadow .24s var(--ease-editorial);
+}
+
+.event-screenshot-card img {
+  transition: transform .36s var(--ease-editorial);
+}
+
+.event-screenshot-card:hover {
+  border-color: var(--coral);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-3px);
+}
+
+.event-screenshot-card:hover img {
+  transform: scale(1.018);
+}
+
+.welcome-steps {
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .15);
+}
+
+.welcome-steps li {
+  transition: background-color .18s var(--ease-control),
+    transform .18s var(--ease-control);
+}
+
+.welcome-steps li:hover {
+  background: rgba(198, 241, 53, .12);
+  transform: translateX(2px);
+}
+
+.toast {
+  max-width: min(380px, calc(100vw - 36px));
+  border: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(16, 35, 46, .2),
+    4px 4px 0 var(--lime);
+  transform: translateY(14px) scale(.985);
+  transition: opacity .2s var(--ease-control),
+    transform .28s var(--ease-editorial),
+    box-shadow .2s var(--ease-control);
+}
+
+.toast.visible {
+  box-shadow: 0 18px 42px rgba(16, 35, 46, .18),
+    4px 4px 0 var(--lime);
+  transform: translateY(0) scale(1);
+}
+
+.toast[data-type="error"] {
+  box-shadow: 0 18px 42px rgba(16, 35, 46, .2),
+    4px 4px 0 var(--coral);
+}
+
+.event-rail span {
+  top: 8px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.timeline[data-view="compact"] .event-card,
+.timeline[data-view="list"] .event-card {
+  animation: polish-card-in .34s var(--ease-editorial) both;
+  transition: background-color .2s var(--ease-control),
+    border-color .2s var(--ease-control),
+    box-shadow .2s var(--ease-control);
+}
+
+.timeline[data-view="compact"] .event-source-group:nth-child(2) .event-card,
+.timeline[data-view="list"] .event-source-group:nth-child(2) .event-card {
+  animation-delay: .035s;
+}
+
+.timeline[data-view="compact"] .event-source-group:nth-child(3) .event-card,
+.timeline[data-view="list"] .event-source-group:nth-child(3) .event-card {
+  animation-delay: .07s;
+}
+
+.timeline[data-view="compact"] .event-source-group:nth-child(4) .event-card,
+.timeline[data-view="list"] .event-source-group:nth-child(4) .event-card {
+  animation-delay: .105s;
+}
+
+.timeline[data-view="compact"] .event-card:hover,
+.timeline[data-view="list"] .event-card:hover {
+  background: rgba(191, 208, 205, .1);
+  box-shadow: inset 3px 0 0 color-mix(in srgb, var(--lime) 72%, transparent);
+}
+
+@keyframes polish-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes polish-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes polish-rise {
   from {
     opacity: 0;
@@ -690,5 +1045,40 @@ html[data-theme="dark"] .recommendation-card:hover {
   .recommendation-icon {
     transition: none !important;
     transform: none !important;
+  }
+
+  dialog[open],
+  dialog[open] > .settings-shell,
+  dialog[open] > .event-dialog-shell,
+  dialog[open] > .welcome-shell,
+  dialog[open]::backdrop,
+  .timeline[data-view="compact"] .event-card,
+  .timeline[data-view="list"] .event-card {
+    animation: none !important;
+  }
+
+  .settings-dialog,
+  .event-dialog,
+  .welcome-dialog,
+  .saved-source,
+  .editor-pane input,
+  .editor-pane select,
+  .icon-button,
+  .save-button,
+  .new-source-button,
+  .bulk-delete-button,
+  .delete-button,
+  .event-pagination button,
+  .source-pagination button,
+  .event-bilingual-content section,
+  .event-history-toggle,
+  .event-history-item,
+  .event-screenshot-card,
+  .event-screenshot-card img,
+  .welcome-steps li,
+  .toast,
+  .timeline[data-view="compact"] .event-card,
+  .timeline[data-view="list"] .event-card {
+    transition: none !important;
   }
 }
