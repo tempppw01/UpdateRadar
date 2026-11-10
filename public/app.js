@@ -1,5 +1,14 @@
 const savedCardColumns = Number(localStorage.getItem("update-radar-card-columns"));
-const state = { events: [], sources: [], lastSyncedAt: null, tag: "", sourceId: "", search: "", eventPage: 1, visibleEventSourceIds: [], eventView: localStorage.getItem("update-radar-event-view") || "list", eventCardColumns: [1, 2, 3].includes(savedCardColumns) ? savedCardColumns : 3, expandedEventSourceIds: new Set(), editingSourceId: null, selectedSourceIds: new Set(), activeEvent: null, activeTranslation: "", translationView: "original", translationRequestVersion: 0, translating: false, contextSourceId: null, sourceAutoSaveTimer: null, sourceAutoSavePromise: null, sourceEditorSession: 0, sourceChangeVersion: 0, sourceAutoSaveInFlight: false, syncInFlight: null };
+const savedEventView = localStorage.getItem("update-radar-event-view");
+const densityVersion = localStorage.getItem("update-radar-density-version");
+const preferredEventView = densityVersion === "3"
+  ? savedEventView
+  : "compact";
+if (densityVersion !== "3") {
+  localStorage.setItem("update-radar-event-view", "compact");
+  localStorage.setItem("update-radar-density-version", "3");
+}
+const state = { events: [], sources: [], lastSyncedAt: null, tag: "", sourceId: "", search: "", eventPage: 1, visibleEventSourceIds: [], eventView: ["compact", "list", "cards"].includes(preferredEventView) ? preferredEventView : "compact", eventCardColumns: [1, 2, 3].includes(savedCardColumns) ? savedCardColumns : 3, expandedEventSourceIds: new Set(), editingSourceId: null, selectedSourceIds: new Set(), activeEvent: null, activeTranslation: "", translationView: "original", translationRequestVersion: 0, translating: false, contextSourceId: null, sourceAutoSaveTimer: null, sourceAutoSavePromise: null, sourceEditorSession: 0, sourceChangeVersion: 0, sourceAutoSaveInFlight: false, syncInFlight: null };
 const elements = {
   eventCount: document.querySelector("#event-count"),
   sourceCount: document.querySelector("#source-count"),
@@ -207,7 +216,7 @@ const savedTheme = localStorage.getItem("update-radar-theme");
 applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
 function applyEventView(view) {
-  state.eventView = ["compact", "list", "cards"].includes(view) ? view : "list";
+  state.eventView = ["compact", "list", "cards"].includes(view) ? view : "compact";
   elements.eventList.dataset.view = state.eventView;
   elements.eventList.dataset.cardColumns = String(state.eventCardColumns);
   elements.cardColumnsControl.hidden = state.eventView !== "cards";
@@ -732,7 +741,7 @@ function renderEvents() {
     groups.get(key).push(event);
   });
   const groupEntries = [...groups.entries()];
-  const pageSize = state.eventView === "cards" ? 9 : 10;
+  const pageSize = state.eventView === "cards" ? 12 : 24;
   const pageCount = Math.max(1, Math.ceil(groupEntries.length / pageSize));
   state.eventPage = Math.min(state.eventPage, pageCount);
   const pageGroups = groupEntries.slice((state.eventPage - 1) * pageSize, state.eventPage * pageSize);
