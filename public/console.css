@@ -829,6 +829,13 @@ html[data-theme="dark"] body {
 }
 
 @media (max-width: 720px) {
+  button,
+  select,
+  summary,
+  a {
+    touch-action: manipulation;
+  }
+
   .shell {
     padding: 0 14px 36px;
   }
@@ -846,13 +853,16 @@ html[data-theme="dark"] body {
   }
 
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
     padding: 0 2px;
     font-size: 9px;
   }
 
   .theme-toggle,
   .settings-button {
-    min-height: 30px;
+    min-height: 36px;
     padding: 0 8px;
     font-size: 9px;
   }
@@ -896,7 +906,7 @@ html[data-theme="dark"] body {
   }
 
   .metrics p {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: .04em;
   }
 
@@ -981,6 +991,11 @@ html[data-theme="dark"] body {
   .event-search {
     flex: 0 0 auto;
     width: auto;
+    min-height: 36px;
+  }
+
+  .event-search-toggle {
+    min-height: 36px;
   }
 
   .event-search.is-expanded {
@@ -999,6 +1014,7 @@ html[data-theme="dark"] body {
 
   .source-filter select {
     width: 100%;
+    min-height: 36px;
   }
 
   .event-card,
@@ -1033,6 +1049,12 @@ html[data-theme="dark"] body {
     display: none;
   }
 
+  .icon-button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
   .event-details span,
   .event-tags span {
     font-size: 7px;
@@ -1044,8 +1066,7 @@ html[data-theme="dark"] body {
   }
 
   .event-sync-button {
-    top: 6px;
-    right: 7px;
+    display: none;
   }
 
   .timeline[data-view="cards"] {
