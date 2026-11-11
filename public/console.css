@@ -733,6 +733,21 @@ html[data-theme="dark"] body {
       var(--surface));
 }
 
+.app-result.is-tracked,
+.catalog-result.is-tracked,
+.github-repository-result.is-tracked {
+  background: color-mix(in srgb, var(--cyan) 6%, transparent);
+}
+
+.app-result.is-tracked button,
+.catalog-result.is-tracked button,
+.github-repository-result.is-tracked button {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: default;
+}
+
 .recommendations {
   padding: 16px 0 40px;
 }

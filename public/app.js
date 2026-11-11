@@ -1075,14 +1075,15 @@ function sourcePayload() {
 
 function renderAppStoreResults(apps) {
   elements.appStoreResults.replaceChildren();
-  const availableApps = apps.filter((app) => !isCatalogSourceTracked(appStoreSource(app)));
-  if (!availableApps.length) {
+  if (!apps.length) {
     renderCatalogEmpty(elements.appStoreResults, apps.length ? "匹配的软件均已在监控中，移除后可再次搜索添加。" : "没有找到匹配的软件，请换一个名称或地区。");
     return;
   }
-  availableApps.forEach((app) => {
+  apps.forEach((app) => {
+    const source = appStoreSource(app);
+    const tracked = isCatalogSourceTracked(source);
     const result = document.createElement("article");
-    result.className = "app-result";
+    result.className = `app-result${tracked ? " is-tracked" : ""}`;
     if (app.artworkUrl) {
       const artwork = document.createElement("img");
       artwork.src = app.artworkUrl;
@@ -1098,10 +1099,15 @@ function renderAppStoreResults(apps) {
     detail.append(name, meta);
     const add = document.createElement("button");
     add.type = "button";
-    add.textContent = "添加并保存";
-    add.addEventListener("click", async () => {
-      if (await addAppStoreSource(app, add)) removeTrackedCatalogResult(result, elements.appStoreResults);
-    });
+    if (tracked) {
+      add.textContent = "已监控";
+      add.disabled = true;
+    } else {
+      add.textContent = "添加并保存";
+      add.addEventListener("click", async () => {
+        if (await addAppStoreSource(app, add)) markCatalogResultTracked(result, add);
+      });
+    }
     result.append(detail, add);
     elements.appStoreResults.append(result);
   });
@@ -1184,14 +1190,15 @@ function useGithubRepository(repository) {
 
 function renderGithubRepositoryResults(repositories) {
   elements.githubRepositoryResults.replaceChildren();
-  const availableRepositories = repositories.filter((repository) => !isCatalogSourceTracked(githubRepositorySource(repository)));
-  if (!availableRepositories.length) {
+  if (!repositories.length) {
     renderCatalogEmpty(elements.githubRepositoryResults, repositories.length ? "匹配的仓库均已在监控中，移除后可再次搜索添加。" : "没有找到匹配仓库，请检查链接或关键词。");
     return;
   }
-  availableRepositories.forEach((repository) => {
+  repositories.forEach((repository) => {
+    const source = githubRepositorySource(repository);
+    const tracked = isCatalogSourceTracked(source);
     const result = document.createElement("article");
-    result.className = "github-repository-result";
+    result.className = `github-repository-result${tracked ? " is-tracked" : ""}`;
     const detail = document.createElement("div");
     const name = document.createElement("strong");
     name.textContent = repository.name;
@@ -1200,10 +1207,15 @@ function renderGithubRepositoryResults(repositories) {
     detail.append(name, meta);
     const use = document.createElement("button");
     use.type = "button";
-    use.textContent = "添加并保存";
-    use.addEventListener("click", async () => {
-      if (await addGithubRepositorySource(repository, use)) removeTrackedCatalogResult(result, elements.githubRepositoryResults);
-    });
+    if (tracked) {
+      use.textContent = "已监控";
+      use.disabled = true;
+    } else {
+      use.textContent = "添加并保存";
+      use.addEventListener("click", async () => {
+        if (await addGithubRepositorySource(repository, use)) markCatalogResultTracked(result, use);
+      });
+    }
     result.append(detail, use);
     elements.githubRepositoryResults.append(result);
   });
@@ -1279,21 +1291,28 @@ function renderCatalogEmpty(container, message) {
   container.append(empty);
 }
 
+function markCatalogResultTracked(result, button) {
+  result.classList.add("is-tracked");
+  button.textContent = "已监控";
+  button.disabled = true;
+}
+
 function removeTrackedCatalogResult(result, container) {
   result.remove();
   if (!container.querySelector("article")) renderCatalogEmpty(container, "匹配项均已在监控中，移除后可再次搜索添加。");
 }
 
 function renderCatalogResults(container, items, sourceForItem) {
-  const availableItems = items.map((item) => ({ item, source: sourceForItem(item) })).filter(({ source }) => !isCatalogSourceTracked(source));
   container.replaceChildren();
-  if (!availableItems.length) {
+  if (!items.length) {
     renderCatalogEmpty(container, items.length ? "匹配项均已在监控中，移除后可再次搜索添加。" : "没有找到匹配项，请尝试其他关键词。");
     return;
   }
-  availableItems.forEach(({ item, source }) => {
+  items.forEach((item) => {
+    const source = sourceForItem(item);
+    const tracked = isCatalogSourceTracked(source);
     const result = document.createElement("article");
-    result.className = "catalog-result";
+    result.className = `catalog-result${tracked ? " is-tracked" : ""}`;
     if (item.artworkUrl) {
       const image = document.createElement("img");
       image.src = item.artworkUrl;
@@ -1310,10 +1329,15 @@ function renderCatalogResults(container, items, sourceForItem) {
     detail.append(name, meta);
     const use = document.createElement("button");
     use.type = "button";
-    use.textContent = "添加并保存";
-    use.addEventListener("click", async () => {
-      if (await addCatalogSource(source, use)) removeTrackedCatalogResult(result, container);
-    });
+    if (tracked) {
+      use.textContent = "已监控";
+      use.disabled = true;
+    } else {
+      use.textContent = "添加并保存";
+      use.addEventListener("click", async () => {
+        if (await addCatalogSource(source, use)) markCatalogResultTracked(result, use);
+      });
+    }
     result.append(detail, use);
     container.append(result);
   });
