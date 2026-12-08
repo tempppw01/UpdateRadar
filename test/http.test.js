@@ -58,3 +58,21 @@ test("fetch retries network failures", async () => {
   });
   assert.equal(calls, 2);
 });
+
+test("fetch blocks loopback and private network targets before making a request", async () => {
+  let calls = 0;
+  await withStubbedFetch(async () => { calls += 1; return ok("unexpected"); }, async () => {
+    await assert.rejects(() => fetchText("http://127.0.0.1/private"), /private or non-public/);
+    await assert.rejects(() => fetchText("http://192.168.1.10/private"), /private or non-public/);
+    await assert.rejects(() => fetchText("http://[::1]/private"), /private or non-public/);
+  });
+  assert.equal(calls, 0);
+});
+
+test("fetch refuses redirects so a public URL cannot redirect into a private network", async () => {
+  let options;
+  await withStubbedFetch(async (_url, requestOptions) => { options = requestOptions; return ok("payload"); }, async () => {
+    assert.equal(await fetchText("https://example.com/feed"), "payload");
+  });
+  assert.equal(options.redirect, "error");
+});

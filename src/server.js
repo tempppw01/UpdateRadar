@@ -117,7 +117,14 @@ export function createApp({ store = eventStore, getSources = sources, sourceRepo
     const url = new URL(request.url, `http://${request.headers.host ?? "localhost"}`);
     try {
       if (request.method === "GET" && url.pathname === "/health") {
-        return send(response, 200, { status: "ok" });
+        const [configuredSources, pollStates, lastSyncedAt] = await Promise.all([
+          getSources(),
+          typeof store.sourcePollStates === "function" ? store.sourcePollStates() : {},
+          typeof store.lastSyncedAt === "function" ? store.lastSyncedAt() : null
+        ]);
+        const enabled = configuredSources.filter((source) => source.enabled);
+        const failing = enabled.filter((source) => pollStates[source.id]?.lastError);
+        return send(response, 200, { status: "ok", sources: { total: configuredSources.length, enabled: enabled.length }, polling: { lastSyncedAt, failing: failing.length } });
       }
       if (request.method === "GET" && url.pathname === "/v1/sources") {
         return send(response, 200, await getSources());
@@ -228,8 +235,6 @@ export function createApp({ store = eventStore, getSources = sources, sourceRepo
         return send(response, 404, { error: "Source not found" });
       }
       if (request.method === "GET" && url.pathname === "/v1/events") {
-        const activeSources = await getSources();
-        await store.removeOutsideSourceIds(activeSources.map((source) => source.id));
         return send(response, 200, await store.list({
           sourceId: url.searchParams.get("sourceId") ?? undefined,
           kind: url.searchParams.get("kind") ?? undefined,
@@ -267,7 +272,8 @@ export function createApp({ store = eventStore, getSources = sources, sourceRepo
         return send(response, 200, recommendations.slice(0, 100));
       }
       if (request.method === "GET" && url.pathname === "/v1/sync-status") {
-        return send(response, 200, { lastSyncedAt: await store.lastSyncedAt() });
+        const [lastSyncedAt, sources] = await Promise.all([store.lastSyncedAt(), store.sourcePollStates()]);
+        return send(response, 200, { lastSyncedAt, sources });
       }
       if (request.method === "POST" && url.pathname === "/v1/poll") {
         return send(response, 200, await runPoll(url.searchParams.get("force") === "true", url.searchParams.getAll("sourceId")));

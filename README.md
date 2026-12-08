@@ -160,13 +160,14 @@ GitHub Releases 会保存每个发布包的名称、大小和官方下载地址�
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/health` | 存活探针 |
+| `GET` | `/health` | 存活探针及来源数量、轮询失败概况 |
 | `GET` | `/v1/sources` | 返回已配置的数据源 |
 | `POST` | `/v1/sources` | 创建数据源 |
 | `PUT` | `/v1/sources/:id` | 更新数据源配置 |
 | `DELETE` | `/v1/sources/:id` | 删除数据源 |
 | `POST` | `/v1/poll` | 立即采集全部启用的数据源 |
 | `GET` | `/v1/events?sourceId=&kind=&tag=&limit=` | 查询更新事件，单次最多 1000 条 |
+| `GET` | `/v1/sync-status` | 最近同步时间与各数据源轮询状态 |
 | `GET` / `PUT` | `/v1/settings/events` | 读取或设置每个分类的显示数量 |
 
 ## 添加监控目标

@@ -139,3 +139,42 @@ test("recommendations read poll state once for all chart sources", async () => {
     await new Promise((resolve, reject) => app.close((error) => error ? reject(error) : resolve()));
   }
 });
+
+test("health and sync status expose source polling state", async () => {
+  const sources = [{ id: "feed", name: "Feed", enabled: true }, { id: "off", name: "Off", enabled: false }];
+  const app = createApp({
+    getSources: async () => sources,
+    store: {
+      sourcePollStates: async () => ({ feed: { lastError: "upstream unavailable", failureCount: 2 } }),
+      lastSyncedAt: async () => "2026-01-01T00:00:00.000Z"
+    }
+  });
+  await new Promise((resolve) => app.listen(0, "127.0.0.1", resolve));
+  const base = `http://127.0.0.1:${app.address().port}`;
+  try {
+    const health = await (await fetch(`${base}/health`)).json();
+    assert.deepEqual(health.sources, { total: 2, enabled: 1 });
+    assert.deepEqual(health.polling, { lastSyncedAt: "2026-01-01T00:00:00.000Z", failing: 1 });
+    const sync = await (await fetch(`${base}/v1/sync-status`)).json();
+    assert.equal(sync.sources.feed.failureCount, 2);
+  } finally {
+    await new Promise((resolve, reject) => app.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
+test("event listing does not mutate the event store", async () => {
+  let cleaned = false;
+  const app = createApp({
+    getSources: async () => [],
+    store: { list: async () => [], removeOutsideSourceIds: async () => { cleaned = true; } }
+  });
+  await new Promise((resolve) => app.listen(0, "127.0.0.1", resolve));
+  try {
+    const response = await fetch(`http://127.0.0.1:${app.address().port}/v1/events`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), []);
+    assert.equal(cleaned, false);
+  } finally {
+    await new Promise((resolve, reject) => app.close((error) => error ? reject(error) : resolve()));
+  }
+});
